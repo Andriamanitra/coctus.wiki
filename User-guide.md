@@ -1,4 +1,4 @@
-## User guide
+## Subcommands
 
 ### `coctus help`
 Use `coctus help` to see available commands. You can see more detailed information about each of the subcommands by running `coctus subcommand --help`.
