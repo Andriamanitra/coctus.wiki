@@ -45,3 +45,46 @@ $ coctus generate-shell-completion bash >> ~/.config/bash_completion
 $ coctus generate-shell-completion fish > ~/.config/fish/completions/coctus.fish
 $ coctus generate-shell-completion powershell >> $PROFILE.CurrentUserCurrentHost
 ```
+
+## Tips and Tricks
+
+### Auto-refreshing using `entr` or `nodemon`
+
+We recommend using a program such as [entr](https://github.com/eradman/entr) or [nodemon](https://www.npmjs.com/package/nodemon) to refresh the statement when the current clash changes and/or automatically run tests when a file is saved.
+Combining `coctus` with one of these tools allows you to never need to leave your text editor while clashing.
+
+#### Example 1: Automatically show the new problem when it changes:
+
+This example uses `entr` (or `nodemon`) to detect changes to the file that keeps track of the current clash and run the command `coctus show`.
+The `-c` flag to `entr` clears the terminal before running the command.
+Press Ctrl-c to stop.
+
+```
+# Option 1: using entr (Linux only)
+ls ~/.local/share/coctus/current | entr -c coctus show
+
+# Option 2: using nodemon (PowerShell on Windows only)
+nodemon --watch "$env:APPDATA\CoCtus\coctus\data\current" --exec coctus show
+```
+
+#### Example 2: Automatically run code when a file is saved
+
+This example uses `entr` (or `nodemon`) to watch over .py files in the current directory and run `python3 sol.py` when any of them are saved to disk.
+The `--auto-advance` flag automatically does the equivalent of `coctus next` when you pass all the test cases.
+Press Ctrl-c to stop.
+
+```
+# Option 1: using entr (Linux only)
+ls *.py | entr coctus run --auto-advance --command "python3 sol.py"
+
+# Option 2: using nodemon (works on both Linux and Windows)
+nodemon --ext py --exec coctus -- run --auto-advance --command "python3 sol.py"
+```
+
+### Disabling color output
+
+You may disable colors by setting the [NO_COLOR](http://no-color.org/) environment variable to any non-empty value:
+
+```console
+$ NO_COLOR=1 coctus show
+```
