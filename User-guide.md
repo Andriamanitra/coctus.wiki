@@ -53,7 +53,7 @@ $ coctus generate-shell-completion powershell >> $PROFILE.CurrentUserCurrentHost
 We recommend using a program such as [entr](https://github.com/eradman/entr) or [nodemon](https://www.npmjs.com/package/nodemon) to refresh the statement when the current clash changes and/or automatically run tests when a file is saved.
 Combining `coctus` with one of these tools allows you to never need to leave your text editor while clashing.
 
-#### Example 1: Automatically show the new problem when it changes:
+#### Example 1: Automatically show the new problem when it changes
 
 This example uses `entr` (or `nodemon`) to detect changes to the file that keeps track of the current clash and run the command `coctus show`.
 The `-c` flag to `entr` clears the terminal before running the command.
